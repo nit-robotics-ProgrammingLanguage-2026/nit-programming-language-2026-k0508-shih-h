@@ -4,6 +4,7 @@ int main(void)
 {
     int n;
     scanf("%d", &n);
+
     if (n < 0)
     {
         printf("Error");
@@ -12,21 +13,31 @@ int main(void)
     {
         printf("No");
     }
-    else if (n % 3 ==0)
-    {
-        printf("UP");
-    }
-    else if (n % 5 == 0)
-    {
-        printf("Go");
-    }
-    else if (n == 0)
-    {
-        printf("!!");
-    }
     else
     {
-        printf("No");
+        int printed = 0;
+
+        if (n % 3 == 0)
+        {
+            printf("Up");
+            printed = 1;
+        }
+        if (n % 5 == 0)
+        {
+            printf("Go");
+            printed = 1;
+        }
+        if (n % 7 == 0)
+        {
+            printf("!!");
+            printed = 1;
+        }
+        if (n % 3 != 0 && n % 5 != 0 && n % 7 != 0)
+        {
+            printf("No");
+        }
+        (void)printed;
     }
+
     return 0;
 }
